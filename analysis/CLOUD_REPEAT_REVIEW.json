@@ -1,0 +1,11 @@
+{
+  "first_run": 49854143513,
+  "strict_byte_repeat": false,
+  "fresh_independent_checker_passed": true,
+  "raw_noise_arrays_equal": false,
+  "raw_noise_max_absolute_difference": 1.0842021724855044e-19,
+  "case_method_counts_compared": 126,
+  "count_changes": [],
+  "source": "Actual downloaded first-cloud-repeat artifact17025784779; run failure preserved.",
+  "saved_outputs_unchanged": true
+}

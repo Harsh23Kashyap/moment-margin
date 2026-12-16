@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "scope": "Strict byte repeat; platform variation is retained, not silently normalized.",
+  "files": [
+    {
+      "path": "study.json",
+      "bytes_equal": false,
+      "saved_sha256": "ab43717341ac2832685891bd9bae02d84820a6e27f689ae34d60931a539ca59c",
+      "fresh_sha256": "750cce54447c709c898085ac40463d71a85fae67dc7f77d5b645156dfa8e7b92"
+    },
+    {
+      "path": "summary.json",
+      "bytes_equal": false,
+      "saved_sha256": "b104ae74de47926fe36e0c32ef75e2e8485bb363d29ec73c958a2aa0dfd46aff",
+      "fresh_sha256": "9db77d54b9b1579318b35fadee75a89149cb9048a675fa066b923586f253ab94"
+    },
+    {
+      "path": "sufficient-statistics.npz",
+      "bytes_equal": false,
+      "saved_sha256": "4a581a3a5f32f691c1d9853c8f1142ca02de849a82cf2eb0922b818b735d1124",
+      "fresh_sha256": "758ce98d2f287197cd0a35a2e6689884367c176293783825466b27940785ccc7"
+    },
+    {
+      "path": "first128-noise.npz",
+      "bytes_equal": false,
+      "saved_sha256": "30c70e1e09f39a8cd780c7bb0d3cd9951101200283d52bd374050af4324c47d6",
+      "fresh_sha256": "c4158dbb9f88fa6ce7d930e490faff769eb3776a2b0aa507748fdf30f4dae850"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "trajectories": 8192,
+  "cases": 30,
+  "files": {
+    "sufficient-statistics.npz": "758ce98d2f287197cd0a35a2e6689884367c176293783825466b27940785ccc7",
+    "first128-noise.npz": "c4158dbb9f88fa6ce7d930e490faff769eb3776a2b0aa507748fdf30f4dae850",
+    "study.json": "750cce54447c709c898085ac40463d71a85fae67dc7f77d5b645156dfa8e7b92",
+    "summary.json": "9db77d54b9b1579318b35fadee75a89149cb9048a675fa066b923586f253ab94"
+  }
+}
