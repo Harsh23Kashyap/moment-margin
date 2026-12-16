@@ -1,0 +1,59 @@
+{
+  "scenarios": 30,
+  "trajectories_per_scenario": 8192,
+  "unique_noise_trajectories": 8192,
+  "noise_steps_per_trajectory": 10000,
+  "total_unique_gaussian_draws": 81920000,
+  "primary1": {
+    "case": "case-05",
+    "actual_tail_probability": 0.817686157985082,
+    "independent_ncx2_tail_probability": 0.8176861579850794,
+    "nominal_tail": 0.05,
+    "counterexample_under_stated_definitions": true
+  },
+  "primary2": {
+    "case": "case-29",
+    "radius": 5.933015656920953e-09,
+    "exceedances": 7653,
+    "rate": 0.9342041015625,
+    "wilson95": [
+      0.9286292350754243,
+      0.939371937927212
+    ],
+    "wilson_lower_exceeds_nominal": true
+  },
+  "source_displayed_undercoverage_cases_by_unadjusted_wilson_lower": 14,
+  "full_public_C_exceedances_by_case": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21,
+    0,
+    0,
+    0,
+    0,
+    0,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21,
+    0,
+    0,
+    0,
+    0,
+    0,
+    25
+  ],
+  "scope": "Fixed authored gradient trajectories and independent Gaussian noise; arXivv1 concentration audit, not trained-model reproduction or privacy failure."
+}

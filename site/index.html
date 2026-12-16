@@ -1,0 +1,469 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Inspect fixed-gradient uncertainty in a differentially private second-moment estimate. A version-specific concentration audit with exact probability and saved Gaussian trajectories."><title>Moment Margin — bias is not uncertainty</title><style id="app-style">
+:root{--font-scale:1;--bg:#edf0f3;--panel:#f8fafb;--ink:#352f39;--muted:#5e6470;--rule:#b3bbc5;--source:#963f59;--control:#425f55;--gold:#80612c;--sans:'Trebuchet MS',sans-serif;--serif:Georgia,serif;color-scheme:light}*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:var(--rule) var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--font-scale))/1.65 var(--serif)}body:before{content:'';position:absolute;top:0;left:0;right:0;height:480px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent 79px,#b3bbc51c 79px,#b3bbc51c 80px)}[data-theme=dark]{--bg:#2d2931;--panel:#37333c;--ink:#eeebf0;--muted:#c4c4d0;--rule:#888292;--source:#f2adc2;--control:#b5d1bf;--gold:#e1c58e;color-scheme:dark}.shell{width:min(1320px,calc(100% - 64px));margin:auto;position:relative}h1,h2,h3,button,label,summary,th,.sans{font-family:var(--sans)}h1,h2,h3{line-height:1.1}h1{font-size:calc(64px * var(--font-scale));letter-spacing:-.04em;margin:16px 0 24px;max-width:13ch}h2{font-size:calc(40px * var(--font-scale));letter-spacing:-.025em;margin:0 0 16px}h3{font-size:calc(25px * var(--font-scale));margin:0 0 16px}p{max-width:74ch;margin:0 0 16px}a{color:var(--source);text-underline-offset:4px;overflow-wrap:anywhere}button,input,textarea{font:inherit;color:inherit}button{font-family:var(--sans);background:var(--panel);border:1px solid var(--rule);border-radius:4px;min-height:44px;padding:8px 16px;cursor:pointer}button[aria-pressed=true],.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}input,textarea{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:8px;max-width:100%}:focus-visible{outline:3px solid var(--source);outline-offset:4px}::selection{background:#c9bdce}.skip{position:fixed;top:-100px;left:16px;z-index:99999;padding:16px;background:var(--panel)}.skip:focus{top:16px}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--rule)}.brand{font:700 calc(25px * var(--font-scale))/1.2 var(--sans);text-decoration:none;color:var(--ink)}.navlinks{display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-family:var(--sans)}.hero>*{min-width:0}h1{overflow-wrap:anywhere}.trace-desk>*{min-width:0}.decomp .term{flex-wrap:wrap}.hero{padding:64px 0;display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}.kicker{font:calc(14px * var(--font-scale))/1.5 var(--sans);color:var(--muted)}.lead{font-size:calc(20px * var(--font-scale));max-width:42ch}.finding{background:var(--panel);padding:32px;border-radius:4px 32px 4px 4px}.finding .large{font:700 calc(64px * var(--font-scale))/1.1 var(--sans);color:var(--source)}.finding svg{width:100%;display:block;margin:24px 0}.finding .trace{stroke-dasharray:500;animation:draw 1.2s ease-out both}@keyframes draw{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}.finding .fine{font-size:calc(14px * var(--font-scale));color:var(--muted)}.strap{display:flex;gap:32px;padding:24px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);flex-wrap:wrap;font-family:var(--sans)}.strap p{margin:0;flex:1;min-width:240px}.section{margin:48px 0}#desk{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:32px;scroll-margin-top:24px}.headingrow{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}.controls{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin:24px 0}.controls fieldset{border:0;margin:0;padding:0;min-width:0}.controls legend{font:700 calc(14px * var(--font-scale))/1.5 var(--sans);margin-bottom:8px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choices button{flex:1;padding:8px}.methods{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:24px}.methods button{flex:1;min-width:140px}.methods small{display:block;font-size:calc(13px * var(--font-scale));opacity:.85}.metrics{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;margin:32px 0}.metrics>div{border-bottom:1px solid var(--rule);padding-bottom:16px;min-width:0}.metrics strong{display:block;font:700 calc(32px * var(--font-scale))/1.2 var(--sans);overflow-wrap:anywhere}.metrics span{font:calc(14px * var(--font-scale))/1.6 var(--sans);color:var(--muted)}.plot{margin:0;background:var(--bg);padding:24px;border-radius:8px}.margin-line{stroke:var(--control)}.hist-bar{fill:var(--source)}.plot svg{width:100%;display:block}.plot figcaption{font-size:calc(14px * var(--font-scale));margin-top:16px}.legend{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--sans);font-size:calc(14px * var(--font-scale));margin:16px 0}.key{display:inline-block;width:16px;height:8px;background:var(--source);margin-right:8px}.key.control{background:var(--control)}.trace-desk{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;margin:32px 0}.trace-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.trace-picker button{padding:8px 0;font:calc(14px * var(--font-scale))/1.2 var(--sans)}.decomp{padding:24px;background:var(--bg);border-radius:8px}.decomp .term{font-family:var(--sans);display:flex;justify-content:space-between;gap:16px;margin:8px 0}.decomp .total{font-size:calc(25px * var(--font-scale));border-top:1px solid var(--rule);padding-top:16px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.callout{border:1px solid var(--rule);border-radius:8px;padding:16px 24px;margin:24px 0}.note{font:calc(14px * var(--font-scale))/1.6 var(--sans);color:var(--muted)}details{padding:24px 0;border-top:1px solid var(--rule)}summary{font-size:calc(20px * var(--font-scale));font-weight:700;cursor:pointer}details>div{padding-top:24px}.tablewrap{max-width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:calc(14px * var(--font-scale));font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}.matrix{table-layout:fixed;min-width:650px}.matrix td{padding:8px}.matrix button{width:100%;font-variant-numeric:tabular-nums;padding:8px}.matrix .bad{background:#f0dce3;color:#643044}.matrix .ok{background:#e0e9e2;color:#314d3b}.matrix button[aria-pressed=true]{border:3px solid var(--source)}textarea{width:100%;min-height:96px;resize:vertical}footer{padding:48px 0 96px}.error{padding:24px;border:1px solid var(--source);border-radius:8px}.status{min-height:32px;color:var(--source)}[hidden]{display:none!important}@media(hover:hover) and (pointer:fine){button:hover{border-color:var(--source)}a:hover{text-decoration-thickness:2px}}@media(max-width:900px){.shell{width:calc(100% - 32px)}.hero{gap:32px;padding:48px 0}h1{font-size:calc(50px * var(--font-scale))}.controls,.trace-desk{grid-template-columns:1fr}.metrics{gap:16px}#desk{padding:24px}.finding{padding:24px}}@media(max-width:600px){h1{font-size:calc(40px * var(--font-scale));max-width:16ch}h2{font-size:calc(32px * var(--font-scale))}.hero{grid-template-columns:1fr;padding:32px 0}.finding .large{font-size:calc(50px * var(--font-scale))}.metrics{grid-template-columns:1fr;gap:8px}.metrics>div{padding:8px 0}.metrics strong{font-size:calc(25px * var(--font-scale))}#desk{padding:16px}.plot{padding:16px}.trace-picker{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.trace-picker button{min-width:0}.methods button{min-width:125px}.navlinks{gap:16px}.hero{gap:24px}.decomp{padding:16px}#ui-toolbar{max-width:calc(100vw - 32px)}#ui-edit-bar{max-height:60vh;overflow:auto}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{#ui-toolbar,#ui-edit-bar,#ui-editor-modal,.navlinks,button,textarea{display:none!important}body{background:#f8fafb;color:#352f39}.hero>*{min-width:0}h1{overflow-wrap:anywhere}.trace-desk>*{min-width:0}.decomp .term{flex-wrap:wrap}.hero{padding:16px 0}}
+</style></head><body><a class="skip" href="#desk">Skip to margin review</a><main id="ui-content"><div class="shell"><nav aria-label="Primary"><a class="brand" href="#">Moment Margin</a><div class="navlinks"><a href="#desk">Inspect a margin</a><a href="#source">Source and limits</a><button id="theme" aria-pressed="false">Dark view</button></div></nav><header class="hero" id="intro"><div><p class="kicker">A fixed-gradient audit of DP-AdamBC, arXiv v1</p><h1>Correct the bias. Check the uncertainty.</h1><p class="lead">Subtracting expected noise variance leaves a random error. Which confidence margin covers that error?</p><p>This diagnostic separates the gradient–noise cross term from squared noise, with exact single-step probabilities and saved Gaussian trajectories.</p><a href="#desk">Inspect the prespecified example</a></div><aside class="finding"><p class="kicker">Prespecified 10,000-step example</p><div class="large">93.4%</div><p>of 8,192 trajectories exceed the displayed Proposition 3 radius. Its nominal tail level is 5%.</p><svg viewBox="0 0 440 170" aria-labelledby="hero-title" role="img"><title id="hero-title">Illustration of an error distribution and a narrow confidence margin, not a plot of measured results</title><g id="hero-bars"></g><path class="trace" d="M24 145C100 145 116 35 220 35S340 145 416 145" fill="none" stroke="#963f59" stroke-width="3"/><path d="M210 22V150M230 22V150" stroke="#425f55" stroke-width="2" stroke-dasharray="5 4"/><path d="M24 150H416" stroke="#8b8592"/></svg><p class="fine">Illustration. Actual saved distributions appear below. This concerns a source-version-specific bound, not an optimizer or privacy failure.</p></aside></header><div class="strap" contenteditable="false"><p><b>Exact check:</b> 81.8% single-step exceedance; two independent probability calculations agree.</p><p><b>Existing control:</b> the paper’s separate Proposition 4 includes a gradient term. We show it as a labelled posthoc comparison.</p></div><section id="desk" class="section" tabindex="-1" contenteditable="false"><div class="headingrow"><div><p class="kicker">Margin review</p><h2>What is left after subtraction?</h2></div><button id="primary" disabled>Open prespecified long-run case</button></div><p class="note">Fixed, authored scalar gradients. C=0.1, σ=0.4, batch size 256, β₂=0.999, α=0.05. No trained model or private-gradient upload.</p><p id="loading" role="status">Verifying saved numerical evidence…</p><div class="error" id="error" hidden><p id="error-message"></p><button id="retry">Retry evidence</button></div><div id="evidence" hidden><div class="controls"><fieldset><legend>Averaging checkpoint (steps)</legend><div class="choices" id="steps"></div></fieldset><fieldset><legend>Fixed gradient as a fraction of clipping C</legend><div class="choices" id="gradients"></div></fieldset></div><div class="methods" id="methods" aria-label="Comparison margin"></div><p id="case-label" class="note"></p><div class="metrics" aria-live="polite"><div><span>Exceeding this margin</span><strong id="rate"></strong><span id="rate-detail"></span></div><div><span>Symmetric error radius</span><strong id="radius"></strong><span>gradient² units</span></div><div><span>Nominal tail level</span><strong>5%</strong><span id="interval"></span></div></div><p id="method-note" class="callout"></p><figure class="plot"><svg id="histogram" viewBox="0 0 800 260" role="img" aria-labelledby="hist-title"></svg><figcaption id="hist-caption"></figcaption></figure><div class="legend"><span><i class="key"></i>Saved error histogram</span><span><i class="key control"></i>Selected margin</span></div><div class="trace-desk"><div><h3>Inspect a saved trajectory</h3><p class="note">First 32 trajectories in original draw order. These are not selected for large errors. All 8,192 contribute to the rate above.</p><div id="traces" class="trace-picker"></div><div class="actions"><button id="play" aria-pressed="false">Play first32</button><button id="next">Next trajectory</button><button id="reset">Reset trajectory</button></div></div><div class="decomp"><p id="trace-title" class="kicker"></p><div class="term"><span>Gradient × noise term</span><strong id="linear"></strong></div><div class="term"><span>Centered squared noise</span><strong id="quadratic"></strong></div><div class="term total"><span>Total error</span><strong id="total"></strong></div><p id="trace-result" class="note"></p></div></div><details><summary>Compare all 30 fixed cases</summary><div><p class="note">Exceedance rates for the selected margin. Cells share noise trajectories and are not independent dataset replications. Scroll the matrix horizontally on a narrow screen.</p><div class="tablewrap"><table class="matrix"><caption id="matrix-caption"></caption><thead id="matrix-head"></thead><tbody id="matrix-body"></tbody></table></div></div></details><details><summary>Exact single-step probability and decomposition</summary><div><p id="exact-probability"></p><p>The full error is E = 2gΣwZ + Σw(Z²−Φ). The first term depends on the fixed gradient, even when expected noise variance has been subtracted. For one step, (g+Z)² follows a scaled noncentral chi-square distribution; a separate calculation integrates normal intervals.</p><p id="variance-detail" class="note"></p></div></details><details><summary>Save an assumption review</summary><div><label for="review-note">Review note, stored only in this browser</label><textarea id="review-note" maxlength="4000" placeholder="What source version and assumptions should accompany this margin?"></textarea><div class="actions"><button id="save-note">Save review</button><button id="restore-note">Restore saved review</button><button id="undo-note">Undo note edit</button><button id="clear-note">Clear saved review</button><button id="export">Export review JSON</button></div><p id="note-status" class="status" role="status"></p></div></details></div></section><section id="source" class="section" contenteditable="false"><h2>Read the finding narrowly</h2><p>The fixed-gradient construction shows undercoverage of the displayed arXiv v1 Proposition 3 radius under the definitions tested here. It does not establish a failure of DP-AdamBC’s expectation correction, privacy analysis or reported model accuracy.</p><details><summary>Paper, version and existing analysis</summary><div><p>Qiaoyue Tang, Frederick Shpilevskiy and Mathias Lécuyer, <a href="https://arxiv.org/abs/2312.14334v1">DP-AdamBC: Your DP-Adam Is Actually DP-SGD (Unless You Apply Bias Correction)</a>, AAAI 2024. The full 22-page arXiv v1 text, ten figures, five tables and relevant author code were read.</p><p>The AAAI final PDF download returned 403, so this is not presented as a confirmed current-paper erratum. Main Proposition 3 and Table 3 use a larger constant than an intermediate appendix derivation; the displayed larger constant is the primary audited version.</p><p>The paper’s separate Proposition 4 includes a gradient-related term. For our fixed gradients its target is the same centered random error. That comparison was added after first outcomes and is explicitly posthoc. It is included to show what existing source analysis already covers.</p></div></details><details><summary>Conventional full-error margin and oracle limits</summary><div><p>The conventional control combines a Gaussian bound for the gradient–noise term with a weighted chi-square bound for squared noise, using a union bound. It uses public clipping C and is intentionally conservative. This is ordinary concentration reasoning, not a new theorem.</p><p>The known-g comparator substitutes the clean gradient magnitude. That is valid in this authored diagnostic, but it is not a privacy-safe public calibration method for real private gradients. The exact probability comparator applies only to one step.</p><p>No adaptive training guarantee is proved here. The application accepts no private inputs. All cases use fixed scalar gradients and independent Gaussian noise.</p></div></details><details><summary>Protocol, independent checks and limits</summary><div><p>Protocol c3411f8 and implementation 7cb5c6d were frozen before first outcomes 9962cc3. Five checkpoints × six gradient fractions = 30 cases, with 8,192 independent trajectories and shared prefixes across cases. The single-step and 10,000-step primary cases were selected in advance.</p><p>The independent checker reconstructs scalar recurrences, all saved counts and histograms, and verifies normal probability against a noncentral chi-square calculation. Fresh full collection reproduces saved arrays and results exactly. Original outputs and the posthoc source control are separate.</p><p>Wilson intervals describe Monte Carlo uncertainty in the constructed setting. The 14-of-30 descriptive undercoverage count is not a multiple-testing-adjusted generalization. No model has been trained or SNLI accuracy reproduced. Spoken reader, OS reduced-motion and full performance measurements are not claimed without testing.</p><div class="actions"><a href="https://github.com/Harsh23Kashyap/moment-margin">Code, protocol and all evidence</a><a href="study.json" download>Download application data</a></div></div></details></section><footer><p>Harsh Kashyap. Independent work; no affiliation or endorsement implied.</p><p><a href="https://github.com/Harsh23Kashyap/moment-margin">GitHub</a> · <a href="https://www.cs.ubc.ca/people/mathias-lecuyer">Research context</a></p></footer></div></main><script type="module" src="app.mjs?v=15bd9fb53d40"></script>
+<!-- WYSIWYG Edit Bar (hidden by default) -->
+<div id="ui-edit-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:10000;
+  padding:10px 20px;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  flex-direction:column;gap:8px;font-family:system-ui,sans-serif;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);border-bottom:1px solid rgba(0,0,0,0.06);">
+  <!-- Row 1: Status + Actions -->
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      <span style="color:#1A2B3D;font-size:13px;font-weight:600;">Edit Mode</span>
+      <span style="color:#6B7B8D;font-size:12px;">Click any text to edit directly</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button onclick="openSourceEditor()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#374151;">Source</button>
+      <button onclick="saveEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#34C759;color:#FFFFFF;">Save</button>
+      <button onclick="downloadEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#007AFF;color:#FFFFFF;">Download</button>
+      <button onclick="cancelEdits()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#374151;">Cancel</button>
+    </div>
+  </div>
+  <!-- Row 2: Formatting Tools -->
+  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+    <!-- Undo/Redo -->
+    <button onclick="document.execCommand('undo')" title="Undo" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+    </button>
+    <button onclick="document.execCommand('redo')" title="Redo" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Bold / Italic -->
+    <button onclick="document.execCommand('bold')" title="Bold" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-weight:800;font-size:14px;">B</button>
+    <button onclick="document.execCommand('italic')" title="Italic" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-style:italic;font-size:14px;font-family:serif;">I</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Font Size (use CSS approach for wider range) -->
+    <button onclick="changeFontSize(-2)" title="Decrease font size (selected text)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:11px;font-weight:700;">A-</button>
+    <button onclick="changeFontSize(2)" title="Increase font size (selected text)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:16px;font-weight:700;">A+</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Text Align -->
+    <button onclick="document.execCommand('justifyLeft')" title="Align left" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h16"/></svg>
+    </button>
+    <button onclick="document.execCommand('justifyCenter')" title="Align center" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M6 12h12M4 18h16"/></svg>
+    </button>
+    <button onclick="document.execCommand('justifyRight')" title="Align right" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M9 12h12M5 18h16"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Text Color -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('text-color-panel')" title="Text color" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;">
+        <span style="font-size:13px;font-weight:700;line-height:1;">A</span>
+        <div style="width:14px;height:3px;background:linear-gradient(90deg,#FF3B30,#007AFF,#34C759);border-radius:1px;"></div>
+      </button>
+      <div id="text-color-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.15);border:1px solid rgba(0,0,0,0.08);z-index:10001;grid-template-columns:repeat(4,1fr);gap:4px;">
+        <button onclick="applyColor('#1A2B3D')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#1A2B3D;cursor:pointer;"></button>
+        <button onclick="applyColor('#007AFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#007AFF;cursor:pointer;"></button>
+        <button onclick="applyColor('#34C759')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#34C759;cursor:pointer;"></button>
+        <button onclick="applyColor('#FF9500')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#FF9500;cursor:pointer;"></button>
+        <button onclick="applyColor('#FF3B30')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#FF3B30;cursor:pointer;"></button>
+        <button onclick="applyColor('#AF52DE')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#AF52DE;cursor:pointer;"></button>
+        <button onclick="applyColor('#6B7B8D')" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#6B7B8D;cursor:pointer;"></button>
+        <button onclick="applyColor('#FFFFFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #555;background:#FFFFFF;cursor:pointer;"></button>
+      </div>
+    </div>
+    <!-- Background Color -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('bg-color-panel')" title="Background color" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+      </button>
+      <div id="bg-color-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;grid-template-columns:repeat(4,1fr);gap:4px;">
+        <button onclick="applyBgColor('#E8F4FD')" style="width:24px;height:24px;border-radius:50%;border:2px solid #007AFF;background:#E8F4FD;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#E8FFF5')" style="width:24px;height:24px;border-radius:50%;border:2px solid #34C759;background:#E8FFF5;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFF8E1')" style="width:24px;height:24px;border-radius:50%;border:2px solid #FF9500;background:#FFF8E1;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFF0F1')" style="width:24px;height:24px;border-radius:50%;border:2px solid #FF3B30;background:#FFF0F1;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#F3EEFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #AF52DE;background:#F3EEFF;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#F5F6F8')" style="width:24px;height:24px;border-radius:50%;border:2px solid #9CA3AF;background:#F5F6F8;cursor:pointer;"></button>
+        <button onclick="applyBgColor('#FFFFFF')" style="width:24px;height:24px;border-radius:50%;border:2px solid #D1D5DB;background:#FFFFFF;cursor:pointer;"></button>
+        <button onclick="applyBgColor('transparent')" style="width:24px;height:24px;border-radius:50%;border:2px solid #555;background:repeating-conic-gradient(#555 0% 25%,transparent 0% 50%) 50%/8px 8px;cursor:pointer;" title="None"></button>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Font Family -->
+    <select onchange="applyFont(this.value);this.selectedIndex=0;" style="height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);color:#CDD6F4;font-size:12px;padding:0 8px;cursor:pointer;outline:none;">
+      <option value="" disabled selected>Font</option>
+      <option value="'Helvetica Neue',Helvetica,Arial,sans-serif">System</option>
+      <option value="'SF Mono',SFMono-Regular,Menlo,monospace">Mono</option>
+      <option value="Georgia,'Times New Roman',serif">Serif</option>
+    </select>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Insert Badge -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('badge-panel')" title="Insert badge" style="height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;padding:0 8px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Badge
+      </button>
+      <div id="badge-panel" style="display:none;position:absolute;top:32px;left:0;background:#FFFFFF;border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;flex-direction:column;gap:4px;min-width:120px;">
+        <button onclick="insertBadge('NEW','#34C759')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#34C759;color:#FFF;font-size:11px;font-weight:700;">NEW</button>
+        <button onclick="insertBadge('WIP','#1A2B3D')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#1A2B3D;color:#FFF;font-size:11px;font-weight:700;">WIP</button>
+        <button onclick="insertBadge('DONE','#007AFF')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#007AFF;color:#FFF;font-size:11px;font-weight:700;">DONE</button>
+        <button onclick="insertBadge('CRITICAL','#FF3B30')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#FF3B30;color:#FFF;font-size:11px;font-weight:700;">CRITICAL</button>
+        <button onclick="insertBadge('REVIEW','#AF52DE')" style="border:none;border-radius:4px;padding:4px 8px;cursor:pointer;background:#AF52DE;color:#FFF;font-size:11px;font-weight:700;">REVIEW</button>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Duplicate / Delete -->
+    <button onclick="duplicateBlock()" title="Duplicate block" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+    <button onclick="deleteBlock()" title="Delete block" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);cursor:pointer;color:#FF6B6B;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Border/Radius -->
+    <div style="position:relative;display:inline-block;">
+      <button onclick="togglePanel('border-panel')" title="Border &amp; radius" style="height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;padding:0 8px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Border
+      </button>
+      <div id="border-panel" style="display:none;position:absolute;top:32px;right:0;background:#FFFFFF;border-radius:8px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:10001;flex-direction:column;gap:8px;min-width:180px;">
+        <label style="color:#CDD6F4;font-size:11px;display:flex;align-items:center;gap:8px;">Border <input type="range" min="0" max="4" value="0" oninput="adjustBorder('width',this.value);this.nextElementSibling.textContent=this.value+'px'" style="flex:1;accent-color:#89B4FA;"><span style="color:#6C7086;font-size:11px;min-width:24px;">0px</span></label>
+        <label style="color:#CDD6F4;font-size:11px;display:flex;align-items:center;gap:8px;">Radius <input type="range" min="0" max="20" value="0" oninput="adjustBorder('radius',this.value);this.nextElementSibling.textContent=this.value+'px'" style="flex:1;accent-color:#89B4FA;"><span style="color:#6C7086;font-size:11px;min-width:24px;">0px</span></label>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <button onclick="adjustBorder('color','#1A2B3D')" style="width:20px;height:20px;border-radius:50%;border:none;background:#1A2B3D;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#007AFF')" style="width:20px;height:20px;border-radius:50%;border:none;background:#007AFF;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#D1D5DB')" style="width:20px;height:20px;border-radius:50%;border:none;background:#D1D5DB;cursor:pointer;"></button>
+          <button onclick="adjustBorder('color','#FF3B30')" style="width:20px;height:20px;border-radius:50%;border:none;background:#FF3B30;cursor:pointer;"></button>
+        </div>
+      </div>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Underline / Strikethrough -->
+    <button onclick="document.execCommand('underline')" title="Underline (Ctrl+U)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:14px;text-decoration:underline;font-weight:600;">U</button>
+    <button onclick="document.execCommand('strikethrough')" title="Strikethrough" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:14px;text-decoration:line-through;font-weight:600;">S</button>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Heading Level -->
+    <select onchange="applyHeading(this.value);this.selectedIndex=0;" title="Heading level" style="height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.06);color:#CDD6F4;font-size:12px;padding:0 8px;cursor:pointer;outline:none;">
+      <option value="" disabled selected>H</option>
+      <option value="p">Paragraph</option>
+      <option value="h1">H1</option>
+      <option value="h2">H2</option>
+      <option value="h3">H3</option>
+      <option value="h4">H4</option>
+    </select>
+    <div style="width:1px;height:20px;background:rgba(0,0,0,0.1);margin:0 4px;"></div>
+    <!-- Insert Link -->
+    <button onclick="insertLink()" title="Insert link (Ctrl+K)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    </button>
+    <!-- Lists -->
+    <button onclick="document.execCommand('insertUnorderedList')" title="Bullet list" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button onclick="document.execCommand('insertOrderedList')" title="Numbered list" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="10" y1="6" x2="20" y2="6"/><line x1="10" y1="12" x2="20" y2="12"/><line x1="10" y1="18" x2="20" y2="18"/><text x="2" y="8" font-size="7" fill="currentColor" stroke="none" font-weight="700">1</text><text x="2" y="14" font-size="7" fill="currentColor" stroke="none" font-weight="700">2</text><text x="2" y="20" font-size="7" fill="currentColor" stroke="none" font-weight="700">3</text></svg>
+    </button>
+    <!-- Divider -->
+    <button onclick="document.execCommand('insertHTML',false,'<hr style=&quot;border:none;border-top:2px solid #E5E7EB;margin:16px 0;&quot;>')" title="Insert divider" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12h18"/></svg>
+    </button>
+    <!-- Text Transform -->
+    <button onclick="cycleTextTransform()" title="Text transform (UPPER / lower / Capitalize)" style="width:28px;height:28px;border:none;border-radius:6px;background:rgba(0,0,0,0.04);cursor:pointer;color:#374151;font-size:12px;font-weight:700;">Aa</button>
+  </div>
+</div>
+<div id="ui-editor-modal" style="display:none;position:fixed;inset:0;z-index:10001;
+  background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  font-family:system-ui,sans-serif;">
+  <div style="position:absolute;inset:16px;background:#1E1E2E;border-radius:12px;
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,0.4);">
+    <div style="display:flex;align-items:center;justify-content:space-between;
+      padding:12px 16px;background:#181825;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div style="display:flex;gap:2px;">
+        <button onclick="switchEditorTab('content')" id="tab-content"
+          style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;
+          cursor:pointer;background:rgba(255,255,255,0.1);color:#CDD6F4;">Content</button>
+        <button onclick="switchEditorTab('styles')" id="tab-styles"
+          style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;
+          cursor:pointer;background:transparent;color:#6C7086;">Styles</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="saveSource()" style="padding:6px 14px;border-radius:6px;border:none;
+          font-size:13px;font-weight:600;cursor:pointer;background:#A6E3A1;color:#1E1E2E;">Apply</button>
+        <button onclick="closeSourceEditor()" style="padding:6px 14px;border-radius:6px;border:none;
+          font-size:13px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.06);
+          color:#CDD6F4;">Back</button>
+      </div>
+    </div>
+    <div style="flex:1;position:relative;overflow:hidden;">
+      <textarea id="editor-area" spellcheck="false" style="width:100%;height:100%;
+        resize:none;border:none;outline:none;padding:16px 16px 16px 56px;
+        font-family:'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
+        line-height:1.6;background:#1E1E2E;color:#CDD6F4;tab-size:2;
+        white-space:pre;overflow:auto;box-sizing:border-box;"></textarea>
+      <div id="editor-lines" style="position:absolute;top:0;left:0;width:44px;height:100%;
+        padding:16px 8px 16px 0;text-align:right;font-family:'SF Mono',SFMono-Regular,Menlo,
+        Consolas,monospace;font-size:13px;line-height:1.6;color:#45475A;
+        pointer-events:none;overflow:hidden;background:#181825;
+        border-right:1px solid rgba(255,255,255,0.05);user-select:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Toolbar -->
+<div id="ui-toolbar" style="position:fixed;bottom:16px;right:16px;z-index:9999;
+  display:flex;align-items:center;gap:2px;background:rgba(0,0,0,0.06);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:4px 6px;
+  border-radius:100px;font-family:system-ui,sans-serif;user-select:none;
+  cursor:grab;touch-action:none;transition:bottom 0.3s cubic-bezier(0.25,0.46,0.45,0.94),
+  top 0.3s cubic-bezier(0.25,0.46,0.45,0.94),left 0.3s cubic-bezier(0.25,0.46,0.45,0.94),
+  right 0.3s cubic-bezier(0.25,0.46,0.45,0.94);">
+  <button onclick="adjSize(-0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Smaller text">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+  </button>
+  <span id="size-label" style="font-size:11px;font-weight:600;min-width:32px;text-align:center;opacity:0.5;pointer-events:none;">100%</span>
+  <button onclick="adjSize(0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Larger text">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:currentColor;opacity:0.15;margin:0 2px;"></div>
+  <button onclick="openEditor()" id="edit-btn" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;" title="Edit page (Ctrl+E)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:currentColor;opacity:0.15;margin:0 2px;"></div>
+  <div style="padding:0 4px;cursor:grab;opacity:0.3;display:flex;align-items:center;" title="Drag to reposition">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="6" cy="22" r="2"/><circle cx="14" cy="22" r="2"/></svg>
+  </div>
+</div>
+
+<script>
+// Font scale
+let fs = parseFloat(localStorage.getItem('ui-font-scale') || '1');
+document.documentElement.style.setProperty('--font-scale', fs);
+document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+
+function adjSize(d) {
+  fs = Math.max(0.5, Math.min(2.5, +(fs + d).toFixed(1)));
+  document.documentElement.style.setProperty('--font-scale', fs);
+  document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+  localStorage.setItem('ui-font-scale', fs);
+}
+
+// Draggable + corner snap
+(function() {
+  const el = document.getElementById('ui-toolbar');
+  let dragging = false, startX, startY, elX, elY;
+  const M = 16;
+  const saved = JSON.parse(localStorage.getItem('ui-toolbar-pos') || 'null');
+  if (saved) applyPos(saved);
+  function applyPos(p) {
+    el.style.transition = 'none';
+    el.style.top = p.top != null ? p.top + 'px' : 'auto';
+    el.style.bottom = p.bottom != null ? p.bottom + 'px' : 'auto';
+    el.style.left = p.left != null ? p.left + 'px' : 'auto';
+    el.style.right = p.right != null ? p.right + 'px' : 'auto';
+    void el.offsetHeight;
+    el.style.transition = '';
+  }
+  function snapToCorner() {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const pos = {};
+    if (cy < innerHeight / 2) { pos.top = M; pos.bottom = null; } else { pos.bottom = M; pos.top = null; }
+    if (cx < innerWidth / 2) { pos.left = M; pos.right = null; } else { pos.right = M; pos.left = null; }
+    el.style.transition = 'all 0.3s cubic-bezier(0.25,0.46,0.45,0.94)';
+    applyPos(pos);
+    localStorage.setItem('ui-toolbar-pos', JSON.stringify(pos));
+  }
+  el.addEventListener('pointerdown', function(e) {
+    if (e.target.closest('button')) return;
+    dragging = true; el.style.cursor = 'grabbing'; el.style.transition = 'none';
+    const r = el.getBoundingClientRect();
+    startX = e.clientX; startY = e.clientY; elX = r.left; elY = r.top;
+    el.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', function(e) {
+    if (!dragging) return;
+    el.style.top = (elY + e.clientY - startY) + 'px'; el.style.bottom = 'auto';
+    el.style.left = (elX + e.clientX - startX) + 'px'; el.style.right = 'auto';
+  });
+  window.addEventListener('pointerup', function() { if (!dragging) return; dragging = false; el.style.cursor = 'grab'; snapToCorner(); });
+})();
+
+// WYSIWYG editor (primary)
+let isEditing = false, editSnapshot = '', lastFocusedBlock = null;
+
+function openEditor() {
+  if (isEditing) { cancelEdits(); return; }
+  isEditing = true;
+  const content = document.getElementById('ui-content');
+  editSnapshot = content.innerHTML;
+  content.contentEditable = 'true';
+  content.style.outline = '2px dashed rgba(166,227,161,0.3)';
+  content.style.outlineOffset = '-2px';
+  document.getElementById('ui-edit-bar').style.display = 'flex';
+  document.getElementById('edit-btn').style.background = 'rgba(166,227,161,0.2)';
+  content.addEventListener('click', trackFocusedBlock);
+  // Fix for Keynote: ensure active slide accepts pointer events
+  content.querySelectorAll('.slide').forEach(s => { s.style.pointerEvents = 'all'; });
+}
+
+function trackFocusedBlock(e) {
+  lastFocusedBlock = e.target.closest('div,section,article,li,tr,p,h1,h2,h3,h4,h5,h6');
+}
+
+function saveEdits() {
+  const content = document.getElementById('ui-content');
+  content.contentEditable = 'false';
+  content.style.outline = ''; content.style.outlineOffset = '';
+  content.removeEventListener('click', trackFocusedBlock);
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  editSnapshot = ''; isEditing = false;
+}
+
+function cancelEdits() {
+  const content = document.getElementById('ui-content');
+  content.innerHTML = editSnapshot;
+  document.dispatchEvent(new Event('study:restore'));
+  content.contentEditable = 'false';
+  content.style.outline = ''; content.style.outlineOffset = '';
+  content.removeEventListener('click', trackFocusedBlock);
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  isEditing = false;
+}
+
+function downloadEdits() {
+  const content = document.getElementById('ui-content');
+  const styleEl = document.getElementById('app-style');
+  const html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' + document.title + '</title>\n<style>\n' + (styleEl ? styleEl.textContent : '') + '\n</style>\n<style id="local-overrides"></style></head>\n<body>\n' + content.innerHTML + '\n</body>\n</html>';
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = (document.title || 'page').replace(/[^a-z0-9-]/gi, '-').toLowerCase() + '.html';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+// Formatting helpers
+function togglePanel(id) {
+  const panel = document.getElementById(id);
+  const visible = panel.style.display !== 'none';
+  document.querySelectorAll('#ui-edit-bar [id$="-panel"]').forEach(p => p.style.display = 'none');
+  if (!visible) panel.style.display = (id === 'badge-panel' || id === 'border-panel') ? 'flex' : 'grid';
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('[id$="-panel"]') && !e.target.closest('[onclick*="togglePanel"]'))
+    document.querySelectorAll('#ui-edit-bar [id$="-panel"]').forEach(p => p.style.display = 'none');
+});
+
+function applyColor(hex) { document.execCommand('foreColor', false, hex); togglePanel('text-color-panel'); }
+function applyBgColor(hex) { document.execCommand('hiliteColor', false, hex); togglePanel('bg-color-panel'); }
+function applyFont(family) { document.execCommand('fontName', false, family); }
+function applyHeading(tag) { document.execCommand('formatBlock', false, '<' + tag + '>'); }
+
+function insertLink() {
+  const url = prompt('Enter URL:');
+  if (url) document.execCommand('createLink', false, url);
+}
+
+function cycleTextTransform() {
+  const sel = window.getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  const text = sel.toString();
+  let transformed;
+  if (text === text.toLowerCase()) transformed = text.toUpperCase();
+  else if (text === text.toUpperCase()) transformed = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+  else transformed = text.toLowerCase();
+  document.execCommand('insertText', false, transformed);
+}
+
+function changeFontSize(delta) {
+  const sel = window.getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return;
+  try {
+    const range = sel.getRangeAt(0);
+    const span = document.createElement('span');
+    const parent = sel.anchorNode.parentElement;
+    const current = parseFloat(getComputedStyle(parent).fontSize) || 16;
+    span.style.fontSize = Math.max(8, Math.min(120, current + delta)) + 'px';
+    range.surroundContents(span);
+  } catch(e) {
+    // Fallback for cross-element selections: use execCommand fontSize
+    const size = delta > 0 ? '5' : '2';
+    document.execCommand('fontSize', false, size);
+  }
+}
+
+function insertBadge(text, color) {
+  const html = '<span style="display:inline-block;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:2px 8px;border-radius:100px;background:' + color + ';color:#FFFFFF;">' + text + '</span>&nbsp;';
+  document.execCommand('insertHTML', false, html);
+  togglePanel('badge-panel');
+}
+
+function duplicateBlock() {
+  const block = lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+  if (block && block.closest('#ui-content')) {
+    const clone = block.cloneNode(true);
+    block.parentNode.insertBefore(clone, block.nextSibling);
+  }
+}
+
+let deletedBlock = null;
+function deleteBlock() {
+  const block = lastFocusedBlock || document.getSelection()?.anchorNode?.parentElement;
+  if (block && block.closest('#ui-content') && block !== document.getElementById('ui-content')) {
+    deletedBlock = { el: block.cloneNode(true), parent: block.parentNode, next: block.nextSibling };
+    block.remove();
+  }
+}
+
+let borderTarget = null;
+document.getElementById('ui-content')?.addEventListener('click', function(e) {
+  if (isEditing) borderTarget = e.target.closest('div,section,article,span,p,h1,h2,h3,h4,h5,h6,table,li');
+});
+function adjustBorder(prop, value) {
+  const el = borderTarget || lastFocusedBlock;
+  if (!el) return;
+  if (prop === 'width') el.style.border = value + 'px solid ' + (el.style.borderColor || '#D1D5DB');
+  if (prop === 'radius') el.style.borderRadius = value + 'px';
+  if (prop === 'color') el.style.borderColor = value;
+}
+
+// Source editor (secondary)
+let editorTab = 'content', editorContentCache = '', editorStylesCache = '';
+
+function openSourceEditor() {
+  const content = document.getElementById('ui-content');
+  const styleEl = document.getElementById('app-style');
+  editorContentCache = content.innerHTML;
+  editorStylesCache = styleEl ? styleEl.textContent : '';
+  editorTab = 'content';
+  document.getElementById('editor-area').value = editorContentCache;
+  updateEditorTabs(); updateLineNumbers();
+  document.getElementById('ui-editor-modal').style.display = 'block';
+}
+function closeSourceEditor() { document.getElementById('ui-editor-modal').style.display = 'none'; }
+function switchEditorTab(tab) {
+  const area = document.getElementById('editor-area');
+  if (editorTab === 'content') editorContentCache = area.value; else editorStylesCache = area.value;
+  editorTab = tab; area.value = tab === 'content' ? editorContentCache : editorStylesCache;
+  updateEditorTabs(); updateLineNumbers();
+}
+function updateEditorTabs() {
+  document.getElementById('tab-content').style.background = editorTab === 'content' ? 'rgba(255,255,255,0.1)' : 'transparent';
+  document.getElementById('tab-content').style.color = editorTab === 'content' ? '#CDD6F4' : '#6C7086';
+  document.getElementById('tab-styles').style.background = editorTab === 'styles' ? 'rgba(255,255,255,0.1)' : 'transparent';
+  document.getElementById('tab-styles').style.color = editorTab === 'styles' ? '#CDD6F4' : '#6C7086';
+}
+function updateLineNumbers() {
+  const area = document.getElementById('editor-area');
+  document.getElementById('editor-lines').innerHTML = Array.from({length: area.value.split('\n').length}, (_, i) => i + 1).join('<br>');
+}
+function saveSource() {
+  const area = document.getElementById('editor-area');
+  if (editorTab === 'content') editorContentCache = area.value; else editorStylesCache = area.value;
+  document.getElementById('ui-content').innerHTML = editorContentCache;
+  const styleEl = document.getElementById('app-style');
+  if (styleEl) styleEl.textContent = editorStylesCache;
+  closeSourceEditor();
+  document.dispatchEvent(new Event('study:restore'));
+}
+document.getElementById('editor-area').addEventListener('keydown', function(e) {
+  if (e.key === 'Tab') { e.preventDefault(); const s = this.selectionStart; this.value = this.value.substring(0, s) + '  ' + this.value.substring(this.selectionEnd); this.selectionStart = this.selectionEnd = s + 2; updateLineNumbers(); }
+});
+document.getElementById('editor-area').addEventListener('input', updateLineNumbers);
+document.getElementById('editor-area').addEventListener('scroll', function() { document.getElementById('editor-lines').scrollTop = this.scrollTop; });
+</script>
+
+</body></html>

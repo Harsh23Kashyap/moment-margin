@@ -1,0 +1,30 @@
+{
+  "C": 0.1,
+  "sigma": 0.4,
+  "B": 256,
+  "beta2": 0.999,
+  "alpha": 0.05,
+  "gradient_fractions": [
+    0,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1
+  ],
+  "checkpoints": [
+    1,
+    10,
+    100,
+    1000,
+    10000
+  ],
+  "trajectories": 8192,
+  "chunk": 128,
+  "seed": 2026121701,
+  "first_raw_trajectories": 128,
+  "browser_first_trajectories": 32,
+  "histogram_bins": 101,
+  "histogram_sd_range": 8,
+  "paper_sha256": "9a2a91954b564c531979460be7b50f0b7a6e7b2dbe7548e0a734ed2bc4c8d777"
+}

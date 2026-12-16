@@ -1,0 +1,15 @@
+{
+  "PROTOCOL.md": "67ab8ad82553f9bb159b158cd3fba83a11e87ed2fb0ff7ab5cebb4b60364d846",
+  "INPUT_SPEC.json": "1650ba40cd812dd99c7cf5418a0453bc1c0c6578d63b1dc539f281360ff80e81",
+  "requirements.txt": "53d7432fbfda8611fd8feb02f9e30a7680656fc52697f886f7e1d0ba8c4565d8",
+  "scripts/bounds.py": "37dd5869034ea0267f1cf126aa021afa92a51f582972ab28f0f50bc9c2000d4d",
+  "scripts/collect.py": "5bf6eb481c9793c051193f7582e268d32e6d4862e0dee759d912c8dc3276de07",
+  "scripts/check.py": "1b51ebedcf6c6e453f9cd1034d6130a1214fd7d8ea6fc8e930b38fb76d172d9e",
+  "PREFLIGHT.json": "78714ab5e0e1a4305cc9c9c5b54e916e6ce3dfd47a77ed332125ae74a642f8ea",
+  "analysis/study.json": "ab43717341ac2832685891bd9bae02d84820a6e27f689ae34d60931a539ca59c",
+  "analysis/summary.json": "b104ae74de47926fe36e0c32ef75e2e8485bb363d29ec73c958a2aa0dfd46aff",
+  "analysis/TERMINAL.json": "703c3616bbfb879a69c902882b3f36991d43fb9f441b5690f89b56794293e6d7",
+  "analysis/sufficient-statistics.npz": "4a581a3a5f32f691c1d9853c8f1142ca02de849a82cf2eb0922b818b735d1124",
+  "analysis/first128-noise.npz": "30c70e1e09f39a8cd780c7bb0d3cd9951101200283d52bd374050af4324c47d6",
+  "analysis/VALIDATION.json": "5923d47e38905932ff129712c7bccca5e0a272fd15cba5e336fbdb8b844d0050"
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "light body",
+    "foreground": "#352f39",
+    "background": "#edf0f3",
+    "minimum": 4.5,
+    "ratio": 11.35338404047631,
+    "passed": true
+  },
+  {
+    "name": "light muted",
+    "foreground": "#5e6470",
+    "background": "#f8fafb",
+    "minimum": 4.5,
+    "ratio": 5.677841818090251,
+    "passed": true
+  },
+  {
+    "name": "light source",
+    "foreground": "#963f59",
+    "background": "#edf0f3",
+    "minimum": 4.5,
+    "ratio": 5.82448887041012,
+    "passed": true
+  },
+  {
+    "name": "light margin",
+    "foreground": "#425f55",
+    "background": "#edf0f3",
+    "minimum": 3,
+    "ratio": 6.120311090033388,
+    "passed": true
+  },
+  {
+    "name": "dark body",
+    "foreground": "#eeebf0",
+    "background": "#2d2931",
+    "minimum": 4.5,
+    "ratio": 12.067732780419515,
+    "passed": true
+  },
+  {
+    "name": "dark muted",
+    "foreground": "#c4c4d0",
+    "background": "#37333c",
+    "minimum": 4.5,
+    "ratio": 7.1442289018937055,
+    "passed": true
+  },
+  {
+    "name": "dark source",
+    "foreground": "#f2adc2",
+    "background": "#2d2931",
+    "minimum": 4.5,
+    "ratio": 7.82829473942597,
+    "passed": true
+  },
+  {
+    "name": "dark margin",
+    "foreground": "#b5d1bf",
+    "background": "#2d2931",
+    "minimum": 3,
+    "ratio": 8.714430360804993,
+    "passed": true
+  },
+  {
+    "name": "matrix high",
+    "foreground": "#643044",
+    "background": "#f0dce3",
+    "minimum": 4.5,
+    "ratio": 7.837219717434867,
+    "passed": true
+  },
+  {
+    "name": "matrix low",
+    "foreground": "#314d3b",
+    "background": "#e0e9e2",
+    "minimum": 4.5,
+    "ratio": 7.503763471623701,
+    "passed": true
+  }
+]

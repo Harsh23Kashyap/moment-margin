@@ -1,0 +1,11 @@
+{
+  "fresh_run_complete": true,
+  "fresh_independent_checker_passed": true,
+  "exact_bytes_equal": [
+    "study.json",
+    "summary.json",
+    "sufficient-statistics.npz",
+    "first128-noise.npz"
+  ],
+  "no_primary_or_tolerance_changes": true
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "source_Table3_T10000_radius": 5.933015656920953e-09,
+  "expected_rounded_source": 5.933e-09,
+  "source_scope": "arXiv2312.14334v1 displayed main Proposition3 factor4",
+  "weights_normalized": true,
+  "deterministic_expansion_checked": true,
+  "no_random_coverage_outcomes": true,
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy": "2.4.4",
+  "scipy": "1.18.1",
+  "input_sha256": "1650ba40cd812dd99c7cf5418a0453bc1c0c6578d63b1dc539f281360ff80e81"
+}

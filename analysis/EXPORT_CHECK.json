@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "actual_native_download": "moment-margin-case-29.json",
+  "case_matches_full_saved_case": true,
+  "method": "source_p4",
+  "posthoc_label_retained": true,
+  "selected_trajectory": 7,
+  "scope_retained": true,
+  "source_hash_matched": true
+}

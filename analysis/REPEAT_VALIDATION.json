@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "cases": 30,
+  "traces_per_case": 8192,
+  "scalar_recurrences": 320000,
+  "all_saved_LQ_counts_and_histograms_reconstructed": true,
+  "normal_vs_ncx2_checked": true,
+  "tolerance_relative": 1e-10,
+  "tolerance_absolute": 1e-18,
+  "CDF_absolute_tolerance": 1e-10
+}
