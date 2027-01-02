@@ -13,8 +13,7 @@ function histogram(c,r){
  const h=c.histogram,W=innerWidth<600?340:800,H=260,pad=28,base=216,top=24,maxCount=Math.max(...h.counts),lo=h.edges[0],hi=h.edges.at(-1),x=v=>pad+(v-lo)/(hi-lo)*(W-2*pad),barwidth=(W-2*pad)/h.counts.length;
  let bars='',grid='';for(let i=0;i<h.counts.length;i++){const height=h.counts[i]/maxCount*(base-top);bars+=`<rect class="hist-bar" x="${x(h.edges[i])}" y="${base-height}" width="${Math.max(.5,barwidth-.3)}" height="${height}"/>`;}
  const ticks=W===340?[lo,0,hi]:[lo,lo/2,0,hi/2,hi];for(const v of ticks){const anchor=v===lo?'start':v===hi?'end':'middle';grid+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${base}" stroke="#8b8592" opacity=".35"/><text x="${x(v)}" y="244" text-anchor="${anchor}" fill="currentColor" font-size="13">${exp(v)}</text>`;}
- const left=Math.max(lo,-r.radius),right=Math.min(hi,r.radius);let margin=`<rect x="${x(left)}" y="${top}" width="${Math.max(0,x(right)-x(left))}" height="${base-top}" fill="#7c9e8d" opacity=".2"/>`;
- if(r.radius<hi)margin+=`<path d="M${x(-r.radius)} ${top}V${base}M${x(r.radius)} ${top}V${base}" class="margin-line" stroke="#425f55" stroke-width="2" stroke-dasharray="5 4"/>`;
+ const left=Math.max(lo,-r.radius),right=Math.min(hi,r.radius);const margin=`<rect x="${x(left)}" y="${top}" width="${Math.max(0,x(right)-x(left))}" height="${base-top}" fill="#7c9e8d" opacity=".2"/>`;
  $('histogram').setAttribute('viewBox',`0 0 ${W} ${H}`);$('histogram').innerHTML=`<title id="hist-title">Saved total-error histogram for ${c.id}; selected radius ${exp(r.radius)} gradient squared units</title>${grid}${margin}<g class="hist-bars">${bars}</g>${r.radius<hi?`<path d="M${x(-r.radius)} ${top}V${base}M${x(r.radius)} ${top}V${base}" class="margin-line" stroke="#425f55" stroke-width="2.5" stroke-dasharray="5 4"/>`:""}<path d="M${pad} ${base}H${W-pad}" stroke="currentColor"/><text x="${pad}" y="16" fill="currentColor" font-size="13">Peak bin: ${maxCount} trajectories</text>`;
  $('hist-caption').textContent=`Total error in gradient² units. Fixed range ±8 analytic standard deviations. Outside the histogram: ${h.underflow} below and ${h.overflow} above. ${r.radius>=hi?'The selected margin extends beyond both plot edges; the shaded area covers this displayed range.':'Dashed lines show the selected symmetric margin.'}`;
 }
@@ -26,6 +25,11 @@ function matrix(){
 }
 function render(){
  if(!data)return;const c=current(),r=result(c);
+ const active = document.activeElement;
+ const focusKey = ['step','gradient','method','case','trace'].find(key =>
+  active?.dataset[key] !== undefined
+ );
+ const focusValue = focusKey && active.dataset[focusKey];
  $('steps').innerHTML=data.input_spec.checkpoints.map((t,i)=>`<button data-step="${i}" aria-pressed="${t===c.T}">${t.toLocaleString()}</button>`).join('');
  $('gradients').innerHTML=data.input_spec.gradient_fractions.map((f,i)=>`<button data-gradient="${i}" aria-pressed="${f===c.gradient_fraction}">${f*100}%</button>`).join('');
  $('methods').innerHTML=methods.map(([key,title,sub])=>`<button data-method="${key}" aria-pressed="${key===method}" ${key==='exact_single_step'&&c.T!==1?'disabled':''}>${title}<small>${sub}</small></button>`).join('');
@@ -37,6 +41,10 @@ function render(){
  $('exact-probability').textContent=c.T===1?`At the displayed Proposition 3 radius, the actual single-step exceedance probability is ${pct(c.exact_displayed_tail_normal)}. Normal-interval calculation: ${c.exact_displayed_tail_normal.toPrecision(12)}; independent noncentral chi-square: ${c.exact_displayed_tail_ncx2.toPrecision(12)}.`:'The exact single-step probability check is available at T=1. At longer checkpoints, the displayed rates use all 8,192 saved Gaussian trajectories.';
  $('variance-detail').textContent=`Analytic error variance: ${exp(c.analytic_variance)}. Sample variance: ${exp(c.sample_variance)}. Ratio: ${c.variance_ratio.toFixed(3)}. This is a finite simulation diagnostic, not a fitted uncertainty model.`;
  renderTrace();matrix();
+ if(focusKey){
+  const replacement = document.querySelector(`[data-${focusKey}="${focusValue}"]`);
+  replacement?.focus({preventScroll:true});
+ }
 }
 function renderTrace(){const c=current(),r=result(c),error=c.first32.error[trace];$('trace-title').textContent=`Trajectory ${trace+1} of first 32; original draw order`;$('linear').textContent=exp(c.first32.linear[trace]);$('quadratic').textContent=exp(c.first32.quadratic[trace]);$('total').textContent=exp(error);$('trace-result').textContent=`Absolute error ${exp(Math.abs(error))} ${Math.abs(error)>r.radius?'exceeds':'is within'} the selected margin ${exp(r.radius)}. The full rate uses all 8,192 trajectories.`;document.querySelectorAll('[data-trace]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.trace)===trace)));}
 function notice(text){$('note-status').textContent=text;}
